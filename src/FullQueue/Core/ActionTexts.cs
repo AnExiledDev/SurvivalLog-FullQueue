@@ -12,12 +12,18 @@ public sealed record ActionText(string Icon, string Name);
 public readonly record struct TableKey(long Actions, int ActionCount, long Texts, int TextCount, int Language);
 
 /// <summary>
-/// Each action's text, read from the game once per table and language instead of on every queue update. An action the
+/// What an order's text is read from: its action, the furniture button it came from (0 for none) and the order's name key
+/// (empty for none). Two orders for the same action can show different text when they came from different buttons.
+/// </summary>
+public readonly record struct OrderKey(int ActionId, int FuncId = 0, string NameKey = "");
+
+/// <summary>
+/// Each order's text, read from the game once per table and language instead of on every queue update. An action the
 /// game could not look up is kept as missing too, so it is not looked up again either.
 /// </summary>
 public sealed class ActionTexts
 {
-    private readonly Dictionary<int, ActionText?> _byAction = new();
+    private readonly Dictionary<OrderKey, ActionText?> _byOrder = new();
     private TableKey? _key;
 
     /// <summary>Drops every text when the tables or the language changed.</summary>
@@ -26,15 +32,15 @@ public sealed class ActionTexts
     {
         if (_key == key) return false;
 
-        _byAction.Clear();
+        _byOrder.Clear();
         _key = key;
 
         return true;
     }
 
     /// <param name="text">Null for an action the game could not look up.</param>
-    /// <returns>Whether the action was read before.</returns>
-    public bool TryGet(int actionId, out ActionText? text) => _byAction.TryGetValue(actionId, out text);
+    /// <returns>Whether the order was read before.</returns>
+    public bool TryGet(OrderKey order, out ActionText? text) => _byOrder.TryGetValue(order, out text);
 
-    public void Keep(int actionId, ActionText? text) => _byAction[actionId] = text;
+    public void Keep(OrderKey order, ActionText? text) => _byOrder[order] = text;
 }

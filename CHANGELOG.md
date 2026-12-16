@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.6
+
+- Made for Survival Log 1.2.24311.
+- Orders past the fifth in the queue bar show the same icons and names as the first five again. The game now shows the icon of the furniture button you pressed.
+
 ## 0.4.5
 
 - Quick store counts no longer pile up while you play at home.

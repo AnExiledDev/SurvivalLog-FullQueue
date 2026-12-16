@@ -6,13 +6,14 @@ namespace FullQueue.Tests;
 public class ActionTextsTests
 {
     private static readonly TableKey English = new(Actions: 0x1000, ActionCount: 300, Texts: 0x2000, TextCount: 9000, Language: 1);
+    private static readonly OrderKey Chop = new(7);
 
     private static ActionTexts WithChop(TableKey key)
     {
         var texts = new ActionTexts();
 
         texts.Use(key);
-        texts.Keep(7, new ActionText("axe", "Chop"));
+        texts.Keep(Chop, new ActionText("axe", "Chop"));
 
         return texts;
     }
@@ -23,7 +24,7 @@ public class ActionTextsTests
         var texts = WithChop(English);
 
         Assert.False(texts.Use(English));
-        Assert.True(texts.TryGet(7, out var chop));
+        Assert.True(texts.TryGet(Chop, out var chop));
         Assert.Equal(new ActionText("axe", "Chop"), chop);
     }
 
@@ -33,7 +34,7 @@ public class ActionTextsTests
         var texts = WithChop(English);
 
         Assert.True(texts.Use(English with { Language = 2 }));
-        Assert.False(texts.TryGet(7, out _));
+        Assert.False(texts.TryGet(Chop, out _));
     }
 
     [Fact]
@@ -42,7 +43,7 @@ public class ActionTextsTests
         var texts = WithChop(English);
 
         Assert.True(texts.Use(English with { Texts = 0x3000 }));
-        Assert.False(texts.TryGet(7, out _));
+        Assert.False(texts.TryGet(Chop, out _));
     }
 
     [Fact]
@@ -52,9 +53,9 @@ public class ActionTextsTests
         var regrown = WithChop(English);
 
         Assert.True(reloadedAt.Use(English with { Actions = 0x4000 }));
-        Assert.False(reloadedAt.TryGet(7, out _));
+        Assert.False(reloadedAt.TryGet(Chop, out _));
         Assert.True(regrown.Use(English with { ActionCount = 301 }));
-        Assert.False(regrown.TryGet(7, out _));
+        Assert.False(regrown.TryGet(Chop, out _));
     }
 
     [Fact]
@@ -62,9 +63,9 @@ public class ActionTextsTests
     {
         var texts = WithChop(English);
 
-        texts.Keep(99, null);
+        texts.Keep(new OrderKey(99), null);
 
-        Assert.True(texts.TryGet(99, out var missing));
+        Assert.True(texts.TryGet(new OrderKey(99), out var missing));
         Assert.Null(missing);
     }
 
@@ -73,6 +74,20 @@ public class ActionTextsTests
     {
         var texts = WithChop(English);
 
-        Assert.False(texts.TryGet(8, out _));
+        Assert.False(texts.TryGet(new OrderKey(8), out _));
+    }
+
+    [Fact]
+    public void The_same_action_from_another_button_or_with_a_name_key_is_kept_apart()
+    {
+        var texts = WithChop(English);
+
+        texts.Keep(new OrderKey(7, FuncId: 12), new ActionText("saw", "Chop"));
+
+        Assert.False(texts.TryGet(new OrderKey(7, NameKey: "Pot_Name"), out _));
+        Assert.True(texts.TryGet(new OrderKey(7, FuncId: 12), out var fromButton));
+        Assert.Equal(new ActionText("saw", "Chop"), fromButton);
+        Assert.True(texts.TryGet(Chop, out var plain));
+        Assert.Equal(new ActionText("axe", "Chop"), plain);
     }
 }

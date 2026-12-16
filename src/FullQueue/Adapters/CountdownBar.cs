@@ -44,6 +44,8 @@ internal static class CountdownBar
     private static readonly List<long> ParentIds = new();
     private static readonly List<int> Sources = new();
     private static readonly List<QueueSlot> Slots = new();
+    private static readonly List<int> FuncIds = new();
+    private static readonly List<string> NameKeys = new();
     private static PageMailbox? _clicks;
     private static PatchKit? _hooks;
 
@@ -170,7 +172,7 @@ internal static class CountdownBar
 
             if (!Shown.HasMoved(stamp)) return;
 
-            ShowQueue(agentActionSource);
+            ShowQueue(__instance, agentActionSource);
         }
         catch (Exception ex)
         {
@@ -179,7 +181,7 @@ internal static class CountdownBar
         }
     }
 
-    private static void ShowQueue(AgentActionSource source)
+    private static void ShowQueue(ActionManager manager, AgentActionSource source)
     {
         var ui = GameSingleton.Existing<ReduxUISystem>();
 
@@ -205,7 +207,8 @@ internal static class CountdownBar
 
         QueueBarPatch.UseTablesOf(config, actions);
 
-        var current = CurrentOf(source, actions);
+        var adapter = ReadButtons(manager, source, ui);
+        var current = CurrentOf(source, config, actions, adapter);
 
         if (!Shown.Take(ActionIds, ParentIds, Sources, current)) return;
 
@@ -213,7 +216,9 @@ internal static class CountdownBar
 
         for (var i = 0; i < ActionIds.Count; i++)
         {
-            var text = QueueBarPatch.TextOf(actions, ActionIds[i]);
+            var text = QueueBarPatch.TextOf(config, actions, ActionIds[i],
+                funcId: i < FuncIds.Count ? FuncIds[i] : 0,
+                nameKey: i < NameKeys.Count ? NameKeys[i] : null);
 
             Slots.Add(text == null
                 ? Blank
@@ -224,17 +229,44 @@ internal static class CountdownBar
     }
 
     /// <summary>
-    /// The order being worked on as the HUD's big box shows it (Reducer_Web_CoreUI1.RA_UpdateActionList): the action's
-    /// icon and name, a cross only when the action IsStop, blue when automatic, and its ring and count. Null when there
-    /// is none or the game cannot look it up, so the box shows empty.
+    /// The furniture button and name key of each order, which pick its icon and name (OrderText). The game works them
+    /// out only while its HUD shows the queue (SyncActionList calls NotifyQueueFuncIds only once IsUIRefresh is on), so
+    /// the countdown asks for them the same way. The game hands them to LogicAdapter, which keeps them for the HUD's
+    /// next update, and they are read from there.
     /// </summary>
-    private static CurrentOrder? CurrentOf(AgentActionSource source, ActionTable actions)
+    /// <returns>LogicAdapter, for the current order's; null when there is none, and every order then shows its action's text.</returns>
+    private static LogicAdapter? ReadButtons(ActionManager manager, AgentActionSource source, ReduxUISystem ui)
+    {
+        FuncIds.Clear();
+        NameKeys.Clear();
+        manager.NotifyQueueFuncIds(source);
+
+        var adapter = ui._logicAdapter;
+        var funcIds = adapter?._actionFuncIdCache;
+        var nameKeys = adapter?._actionNameKeyCache;
+        var funcCount = funcIds?.Count ?? 0;
+        var nameKeyCount = nameKeys?.Count ?? 0;
+
+        for (var i = 0; i < funcCount; i++) FuncIds.Add(funcIds![i]);
+        for (var i = 0; i < nameKeyCount; i++) NameKeys.Add(nameKeys![i] ?? "");
+
+        return adapter;
+    }
+
+    /// <summary>
+    /// The order being worked on as the HUD's big box shows it (Reducer_Web_CoreUI1.RA_UpdateActionList): its icon and
+    /// name (OrderText), a cross only when the action IsStop, blue when automatic, and its ring and count. Null when
+    /// there is none or the game cannot look it up, so the box shows empty.
+    /// </summary>
+    private static CurrentOrder? CurrentOf(AgentActionSource source, ConfigManager config, ActionTable actions, LogicAdapter? adapter)
     {
         var parent = source.CurrentParent;
 
         if (parent == null || parent.ActionId <= 0) return null;
 
-        var text = QueueBarPatch.TextOf(actions, parent.ActionId);
+        var text = QueueBarPatch.TextOf(config, actions, parent.ActionId,
+            funcId: adapter?._actionCurrentFuncIdCache ?? 0,
+            nameKey: adapter?._actionCurrentNameKeyCache);
 
         if (text == null) return null;
 

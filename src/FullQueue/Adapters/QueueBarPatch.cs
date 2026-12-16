@@ -13,10 +13,10 @@ namespace FullQueue.Adapters;
 /// (ActionManager.SyncActionList fills the update with all of them), but Reducer_Web_CoreUI1.RA_UpdateActionList writes
 /// only the first five into the bar's text, so the page never learns the parent id of a later order and cannot show
 /// or cancel it. The hook runs after the game writes the text and, when more than five orders wait, adds the rest
-/// with the game's rules: the action's icon and translated name, cancellable, and the game's mark for an order it
-/// counts as automatic. With five or fewer the game's text stays as it is. Each action's icon and name are read from
-/// the game once per action table and language, and the text is built again only when the queue changed. Static
-/// because Harmony hooks are; it only runs on the game's main thread.
+/// with the game's rules: the icon and translated name it picks for each order (OrderText), cancellable, and the
+/// game's mark for an order it counts as automatic. With five or fewer the game's text stays as it is. Each order's
+/// icon and name are read from the game once per action, button and name key, for each action table and language,
+/// and the text is built again only when the queue changed. Static because Harmony hooks are; it only runs on the game's main thread.
 /// </summary>
 internal static class QueueBarPatch
 {
@@ -26,7 +26,10 @@ internal static class QueueBarPatch
     private const int AutoSource = 1;
 
     /// <summary>The hook and the methods it calls, so a warm-up can compile them before the first long queue.</summary>
-    internal static readonly string[] Methods = { nameof(ShowEveryOrder), nameof(UseTablesOf), nameof(ReadPastGameSlots), nameof(TextOf) };
+    internal static readonly string[] Methods =
+    {
+        nameof(ShowEveryOrder), nameof(UseTablesOf), nameof(ReadPastGameSlots), nameof(TextOf), nameof(ActionTextOf), nameof(ButtonIconOf), nameof(KeyedNameOf),
+    };
 
     private static readonly Type[] UpdateParameters = { typeof(Ac_CoreUI1_UpdateActionList), typeof(State_Web_CoreUI1) };
     private static readonly QueueSlot Blank = new QueueSlot.Blank();
@@ -73,7 +76,7 @@ internal static class QueueBarPatch
             if (barText == null || config == null || actions == null) return;
 
             UseTablesOf(config, actions);
-            ReadPastGameSlots(ac, actionIds, actions, orderCount);
+            ReadPastGameSlots(ac, actionIds, config, actions, orderCount);
 
             var text = BarText.Extend(barText.Value, PastGameSlots);
 
@@ -102,18 +105,25 @@ internal static class QueueBarPatch
         TablesRead[1] = texts;
     }
 
-    private static void ReadPastGameSlots(Ac_CoreUI1_UpdateActionList ac, Il2CppSystem.Collections.Generic.List<int> actionIds, ActionTable actions, int orderCount)
+    private static void ReadPastGameSlots(
+        Ac_CoreUI1_UpdateActionList ac, Il2CppSystem.Collections.Generic.List<int> actionIds, ConfigManager config, ActionTable actions, int orderCount)
     {
         var sources = ac._SourceTypeList_k__BackingField;
         var parents = ac._ParentIdList_k__BackingField;
+        var funcIds = ac._FuncIdList_k__BackingField;
+        var nameKeys = ac._NameKeyList_k__BackingField;
         var sourceCount = sources?.Count ?? 0;
         var parentCount = parents?.Count ?? 0;
+        var funcCount = funcIds?.Count ?? 0;
+        var nameKeyCount = nameKeys?.Count ?? 0;
 
         PastGameSlots.Clear();
 
         for (var i = QueueBar.GameSlots; i < orderCount; i++)
         {
-            var text = TextOf(actions, actionIds[i]);
+            var text = TextOf(config, actions, actionIds[i],
+                funcId: i < funcCount ? funcIds![i] : 0,
+                nameKey: i < nameKeyCount ? nameKeys![i] : null);
 
             PastGameSlots.Add(text == null
                 ? Blank
@@ -126,23 +136,41 @@ internal static class QueueBarPatch
     }
 
     /// <summary>
-    /// Read the way the game reads its first five: an action it cannot look up is an empty slot. Looked up in the table
-    /// itself, since the game's getter writes an error to the log for every id it cannot find.
+    /// Read the way the game reads its first five: an action it cannot look up is an empty slot, and the furniture
+    /// button the order came from and the order's name key change the icon and name (<see cref="OrderText"/>).
+    /// Looked up in the tables themselves, since the game's getters write an error to the log for every id they cannot
+    /// find.
     /// </summary>
-    internal static ActionText? TextOf(ActionTable actions, int actionId)
+    /// <param name="funcId">The furniture button the order came from, 0 for none.</param>
+    /// <param name="nameKey">The order's name key, null or empty for none.</param>
+    internal static ActionText? TextOf(ConfigManager config, ActionTable actions, int actionId, int funcId, string? nameKey)
     {
         if (actionId <= 0) return null;
 
-        if (Texts.TryGet(actionId, out var known)) return known;
+        var order = new OrderKey(actionId, funcId > 0 ? funcId : 0, nameKey ?? "");
+
+        if (Texts.TryGet(order, out var known)) return known;
 
         var text = actions.TryGetValue(actionId, out var action) && action != null
-            ? new ActionText(action._WebIcon_k__BackingField ?? "", ConstantTextTools.GetLocalText(action._Name_k__BackingField) ?? "")
+            ? OrderText.Of(ActionTextOf(action), ButtonIconOf(config, order.FuncId), KeyedNameOf(order.NameKey))
             : null;
 
-        Texts.Keep(actionId, text);
+        Texts.Keep(order, text);
 
         return text;
     }
+
+    private static ActionText ActionTextOf(Config_Action action) =>
+        new(action._WebIcon_k__BackingField ?? "", ConstantTextTools.GetLocalText(action._Name_k__BackingField) ?? "");
+
+    private static string? ButtonIconOf(ConfigManager config, int funcId)
+    {
+        var buttons = funcId > 0 ? config._Config_FurnitureFunc_Dict : null;
+
+        return buttons != null && buttons.TryGetValue(funcId, out var button) && button != null ? button._BtnIcon_k__BackingField : null;
+    }
+
+    private static string? KeyedNameOf(string nameKey) => nameKey.Length == 0 ? null : ConstantTextTools.GetLocalText(nameKey) ?? "";
 
     private static void ReportOddText()
     {

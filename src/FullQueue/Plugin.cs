@@ -18,7 +18,7 @@ namespace FullQueue;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.fullqueue";
-    private const string Version = "0.4.5";
+    private const string Version = "0.4.6";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const long MaxLogBytes = 1024 * 1024;
 
@@ -104,8 +104,8 @@ public sealed class Plugin : BasePlugin
 
         new BarTextMemo().Extend("[{\"icon\":\"\"}]", slots);
         texts.Use(new TableKey(1, 1, 1, 1, 0));
-        texts.Keep(1, new ActionText("icon", "name"));
-        texts.TryGet(1, out _);
+        texts.Keep(new OrderKey(1), OrderText.Of(new ActionText("icon", "name"), "button", null));
+        texts.TryGet(new OrderKey(1), out _);
         keeper.TakeReply(ScriptKeeper.ProbeScript);
         keeper.Tick(ScriptKeeper.FirstCheckMs);
     }
