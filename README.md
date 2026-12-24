@@ -16,7 +16,7 @@ At home, Survival Log lets you line up orders: walk there, pick that up, cook th
 
 There are no new keys or buttons. Scroll the queue bar with the mouse wheel while the pointer is over it.
 
-Works in English and Chinese. The mod doesn't add any words to the game's screens. The queue bar shows the game's order names in the language you play in, and the out-of-sight counts are plain numbers such as `+3`. The settings file explains each setting in English and Simplified Chinese.
+Works in English and Chinese. The mod doesn't add any words to the game's screens. The queue bar shows the game's order names in the language you play in, and the out-of-sight counts are plain numbers such as `+3`. The settings file explains each setting in English and Simplified Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 Full Queue adds no data to your save and does not edit game files. You can remove it at any time.
 
@@ -30,7 +30,7 @@ Full Queue adds no data to your save and does not edit game files. You can remov
 
 ## Requirements
 
-- Survival Log 1.2.24330. The mod is built for this version, and a game update can break it until the mod is updated.
+- Survival Log 1.2.24806. The mod is built for this version, and a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.20.0 or newer. Full Queue doesn't load without it. It applies settings you change on the Mod Manager's Mods screen without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

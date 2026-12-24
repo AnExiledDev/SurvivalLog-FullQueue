@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "FullQueue.about.Name": {
+      "en": "Full Queue",
+      "zh": "完整队列",
+      "text": "Full Queue"
+    },
+    "FullQueue.about.Description": {
+      "en": "Queue up several orders in the countdown at the start of a game and on expeditions, the same way you can at home, instead of one at a time.",
+      "zh": "开局的灾变倒计时和外出探索中也能像在家一样连续下达多个操作排进队列，不再一次只能一个。",
+      "text": "ゲーム開始時のカウントダウン中や探索中でも、指示を1つずつではなく、家にいるときと同じように複数キューに入れられます。"
+    },
+    "FullQueue.config.General.Enabled": {
+      "en": "Turns the whole mod on or off. When true (the default), your character can queue several orders in the countdown before the disaster and on expeditions, the same way you can at home, and the queue bar shows every waiting order. Takes effect after you restart the game.",
+      "zh": "整个模组的总开关。为 true（默认）时，灾变倒计时和外出探索中也能像在家一样连续下达多个操作排进队列，画面下方的队列栏也会显示所有等待中的操作。重启游戏后生效。",
+      "text": "MOD全体のオンとオフを切り替えます。true（デフォルト）にすると、災害前のカウントダウン中や探索中でも、家にいるときと同じようにキャラクターへの指示を複数キューに入れられ、キューバーに待機中の指示がすべて表示されます。ゲームを再起動すると反映されます。"
+    },
+    "FullQueue.config.General.QueueInPrologue": {
+      "en": "When true (the default), you can queue several orders in the countdown before the disaster at the start of a game. When false, each new order there replaces the ones still waiting, the same as without the mod. A change applies the next time you load a game.",
+      "zh": "为 true（默认）时，开局的灾变倒计时中可以连续下达多个操作排进队列。为 false 时和不装模组时一样，新下达的操作会替换掉还在等待的操作。改动在下次载入游戏时生效。",
+      "text": "true（デフォルト）にすると、ゲーム開始時の災害前のカウントダウン中に、指示を複数キューに入れられます。falseにすると、MODなしのときと同じく、新しい指示を出すたびに待機中の指示が置き換えられます。変更は次にゲームをロードしたときに反映されます。"
+    },
+    "FullQueue.config.General.QueueOnExpeditions": {
+      "en": "When true (the default), you can queue several orders on expeditions. When false, each new order there replaces the ones still waiting, the same as without the mod. A change applies from your next expedition.",
+      "zh": "为 true（默认）时，外出探索中可以连续下达多个操作排进队列。为 false 时和不装模组时一样，新下达的操作会替换掉还在等待的操作。改动从下一次外出探索起生效。",
+      "text": "true（デフォルト）にすると、探索中に指示を複数キューに入れられます。falseにすると、MODなしのときと同じく、新しい指示を出すたびに待機中の指示が置き換えられます。変更は次の探索から反映されます。"
+    },
+    "FullQueue.config.General.ScrollQueue": {
+      "en": "When true (the default), the queue bar at the bottom of the screen shows every waiting order, and with more than 5 it keeps its size and scrolls with the mouse wheel. In the countdown before the disaster, where the game shows no queue bar, the mod adds one in the bottom left corner. When false, the bar shows only the first 5 and the countdown has no queue bar, the same as without the mod. Takes effect after you restart the game.",
+      "zh": "为 true（默认）时，画面下方的队列栏会显示所有等待中的操作。超过 5 个时队列栏大小不变，可用鼠标滚轮滚动查看。灾变前的倒计时中游戏不显示队列栏，模组会在左下角加上一个。为 false 时和不装模组时一样，只显示前 5 个，倒计时中也没有队列栏。重启游戏后生效。",
+      "text": "true（デフォルト）にすると、画面下のキューバーに待機中の指示がすべて表示されます。5つを超えてもバーの大きさは変わらず、マウスホイールでスクロールできます。災害前のカウントダウン中は、ゲームにキューバーが表示されないため、MODが左下に追加します。falseにすると、MODなしのときと同じく、バーには最初の5つだけが表示され、カウントダウン中のキューバーもありません。ゲームを再起動すると反映されます。"
+    }
+  }
+}
