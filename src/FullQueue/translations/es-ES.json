@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "FullQueue.about.Name": {
+      "en": "Full Queue",
+      "zh": "完整队列",
+      "text": "Full Queue"
+    },
+    "FullQueue.about.Description": {
+      "en": "Queue up several orders in the countdown at the start of a game and on expeditions, the same way you can at home, instead of one at a time.",
+      "zh": "开局的灾变倒计时和外出探索中也能像在家一样连续下达多个操作排进队列，不再一次只能一个。",
+      "text": "Pon varias órdenes en cola en la cuenta atrás del inicio de la partida y en las expediciones, igual que puedes hacer en casa, en lugar de una en una."
+    },
+    "FullQueue.config.General.Enabled": {
+      "en": "Turns the whole mod on or off. When true (the default), your character can queue several orders in the countdown before the disaster and on expeditions, the same way you can at home, and the queue bar shows every waiting order. Takes effect after you restart the game.",
+      "zh": "整个模组的总开关。为 true（默认）时，灾变倒计时和外出探索中也能像在家一样连续下达多个操作排进队列，画面下方的队列栏也会显示所有等待中的操作。重启游戏后生效。",
+      "text": "Activa o desactiva todo el mod. Con true (el valor predeterminado), tu personaje puede poner varias órdenes en cola en la cuenta atrás antes del desastre y en las expediciones, igual que en casa, y la barra de la cola muestra todas las órdenes en espera. Se aplica después de reiniciar el juego."
+    },
+    "FullQueue.config.General.QueueInPrologue": {
+      "en": "When true (the default), you can queue several orders in the countdown before the disaster at the start of a game. When false, each new order there replaces the ones still waiting, the same as without the mod. A change applies the next time you load a game.",
+      "zh": "为 true（默认）时，开局的灾变倒计时中可以连续下达多个操作排进队列。为 false 时和不装模组时一样，新下达的操作会替换掉还在等待的操作。改动在下次载入游戏时生效。",
+      "text": "Con true (el valor predeterminado), puedes poner varias órdenes en cola en la cuenta atrás antes del desastre, al inicio de la partida. Con false, cada orden nueva reemplaza ahí a las que aún esperan, igual que sin el mod. El cambio se aplica la próxima vez que cargues una partida."
+    },
+    "FullQueue.config.General.QueueOnExpeditions": {
+      "en": "When true (the default), you can queue several orders on expeditions. When false, each new order there replaces the ones still waiting, the same as without the mod. A change applies from your next expedition.",
+      "zh": "为 true（默认）时，外出探索中可以连续下达多个操作排进队列。为 false 时和不装模组时一样，新下达的操作会替换掉还在等待的操作。改动从下一次外出探索起生效。",
+      "text": "Con true (el valor predeterminado), puedes poner varias órdenes en cola en las expediciones. Con false, cada orden nueva reemplaza ahí a las que aún esperan, igual que sin el mod. El cambio se aplica a partir de tu próxima expedición."
+    },
+    "FullQueue.config.General.ScrollQueue": {
+      "en": "When true (the default), the queue bar at the bottom of the screen shows every waiting order, and with more than 5 it keeps its size and scrolls with the mouse wheel. In the countdown before the disaster, where the game shows no queue bar, the mod adds one in the bottom left corner. When false, the bar shows only the first 5 and the countdown has no queue bar, the same as without the mod. Takes effect after you restart the game.",
+      "zh": "为 true（默认）时，画面下方的队列栏会显示所有等待中的操作。超过 5 个时队列栏大小不变，可用鼠标滚轮滚动查看。灾变前的倒计时中游戏不显示队列栏，模组会在左下角加上一个。为 false 时和不装模组时一样，只显示前 5 个，倒计时中也没有队列栏。重启游戏后生效。",
+      "text": "Con true (el valor predeterminado), la barra de la cola en la parte inferior de la pantalla muestra todas las órdenes en espera, y con más de 5 mantiene su tamaño y se desplaza con la rueda del ratón. En la cuenta atrás antes del desastre, donde el juego no muestra la barra de la cola, el mod añade una en la esquina inferior izquierda. Con false, la barra muestra solo las 5 primeras y la cuenta atrás no tiene barra de la cola, igual que sin el mod. Se aplica después de reiniciar el juego."
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+
+- The settings are now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.4.7
 
 - The settings are now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

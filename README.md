@@ -16,7 +16,7 @@ At home, Survival Log lets you line up orders: walk there, pick that up, cook th
 
 There are no new keys or buttons. Scroll the queue bar with the mouse wheel while the pointer is over it.
 
-Works in English and Chinese. The mod doesn't add any words to the game's screens. The queue bar shows the game's order names in the language you play in, and the out-of-sight counts are plain numbers such as `+3`. The settings file explains each setting in English and Simplified Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+Works in English and Chinese. The mod doesn't add any words to the game's screens. The queue bar shows the game's order names in the language you play in, and the out-of-sight counts are plain numbers such as `+3`. The settings file explains each setting in English and Simplified Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 Full Queue adds no data to your save and does not edit game files. You can remove it at any time.
 
