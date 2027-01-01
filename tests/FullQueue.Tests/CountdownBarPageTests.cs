@@ -153,6 +153,18 @@ public class CountdownBarPageTests
         Assert.Equal(0.0, page.Number("countdown.frames.length"));
     }
 
+    // The game's page measures every clickable element after any change outside [data-no-sync]. The ring changes on
+    // nearly every frame while it drains, so it carries the mark; the big box takes clicks, so it must not.
+    [Fact]
+    public void The_draining_ring_is_skipped_by_the_click_check_and_the_big_box_is_not()
+    {
+        var page = CountdownChopping();
+
+        Assert.True(page.Is("findAll(preNowBox(countdown), '.slfq-pre-ring')[0].hasAttribute('data-no-sync')"));
+        Assert.False(page.Is("preNowBox(countdown).hasAttribute('data-no-sync')"));
+        Assert.True(page.Is("preNowBox(countdown).hasAttribute('data-interactive')"));
+    }
+
     [Fact]
     public void The_ring_stops_while_the_game_is_paused_and_counts_none_of_that_time()
     {

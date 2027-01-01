@@ -632,6 +632,10 @@
 
     now.appendChild(newPreContent(doc, order, showsIcon, wasEmpty));
     ring.setAttribute('class', 'slfq-pre-ring');
+
+    // The ring moves on nearly every frame while it drains. It takes no clicks, so the page's click check can skip it
+    // instead of measuring every clickable element and sending the list to the game after each step.
+    ring.setAttribute('data-no-sync', '');
     ring.setAttribute('viewBox', '0 0 56 56');
     ring.setAttribute('width', '72.8');
     ring.setAttribute('height', '72.8');

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9
+
+- The countdown screen is lighter on the game. The progress ring on the current order no longer makes the game recheck every button on the screen each time it moves.
+
 ## 0.4.8
 
 - The settings are now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
